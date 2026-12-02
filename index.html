@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceWise Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>🛍️ PriceWise</h2>
+
+        <p class="menu-title">MENU</p>
+
+        <a href="#" class="active">🏠 Dashboard</a>
+        <a href="#">🔍 Search Products</a>
+        <a href="#">📊 Price Analytics</a>
+        <a href="#">❤️ Wishlist</a>
+
+        <p class="menu-title">OTHER</p>
+
+        <a href="#">⚙️ Settings</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Find the best deals and save money.</p>
+            </div>
+
+            <div class="profile">
+                👤 User
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome to PriceWise 👋</h2>
+            <p>Compare prices. Shop smarter. Save more.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>🛍️</span>
+                <h3>Products</h3>
+                <p>14</p>
+            </div>
+
+            <div class="stat-card">
+                <span>🔎</span>
+                <h3>Searches</h3>
+                <p>Explore</p>
+            </div>
+
+            <div class="stat-card">
+                <span>🏆</span>
+                <h3>Best Deals</h3>
+                <p>Compare</p>
+            </div>
+
+            <div class="stat-card">
+                <span>💰</span>
+                <h3>Smart Savings</h3>
+                <p>Save More</p>
+            </div>
+
+        </section>
+
+        <section class="search-section">
+
+            <h2>Find Your Product</h2>
+
+            <p>Search any product to compare its prices.</p>
+
+            <form method="POST" class="search-box">
+
+                <input
+                    type="text"
+                    name="product"
+                    placeholder="🔍 Search laptop, phone, headphones..."
+                    value="{{ search_query }}"
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </section>
+{% if search_query %}
+<section class="search-result">
+    <h2>Search Results for: {{ search_query }}</h2>
+
+    {% if results %}
+        <div class="results-grid">
+            {% for product in results %}
+                <div class="product-result-card">
+
+    <h3>{{ product.name }}</h3>
+    <p class="product-category">📦 {{ product.category }}</p>
+
+    <div class="price-comparison">
+
+        <div class="price-box amazon-box">
+            <h4>🛒 Amazon</h4>
+            {% if product.amazon_price is defined %}
+                <p class="price">₹{{ product.amazon_price }}</p>
+            {% else %}
+                <p>Price unavailable</p>
+            {% endif %}
+        </div>
+
+        <div class="price-box flipkart-box">
+            <h4>🛍️ Flipkart</h4>
+            {% if product.flipkart_price is defined %}
+                <p class="price">₹{{ product.flipkart_price }}</p>
+            {% else %}
+                <p>Price unavailable</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    {% if product.best_price is defined %}
+        <div class="best-deal-box">
+            🏆 Best Deal
+            <p>Lowest Price: ₹{{ product.best_price }}</p>
+            <p>Available on: {{ product.best_platform }}</p>
+        </div>
+    {% endif %}
+
+</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No products found.</p>
+    {% endif %}
+</section>
+{% endif %}
+        <section class="products-section">
+
+            <div class="section-heading">
+                <h2>Popular Products</h2>
+                <p>Explore products and compare prices</p>
+            </div>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <div class="product-icon">💻</div>
+                    <h3>Laptops</h3>
+                    <p>Find laptops at the best prices.</p>
+                    <span class="tag">Electronics</span>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">📱</div>
+                    <h3>Smartphones</h3>
+                    <p>Compare mobile phone prices.</p>
+                    <span class="tag">Mobiles</span>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🎧</div>
+                    <h3>Headphones</h3>
+                    <p>Discover affordable audio products.</p>
+                    <span class="tag">Accessories</span>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">⌚</div>
+                    <h3>Smart Watches</h3>
+                    <p>Explore wearable technology.</p>
+                    <span class="tag">Wearables</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>PriceWise © 2026 | Smart Shopping & Price Comparison</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
