@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceWise - Desktop App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <img src="{{ url_for('static', filename='images/pricewise-logo.png.jpeg') }}" alt="PriceWise Logo">
+    <span>PriceWise</span>
+</div>
+        <p>Compare • Save • Shop Smart</p>
+
+        <nav>
+            <a class="active" href="/">🏠 Home</a>
+            <a href="/">📊 Price Comparison</a>
+            <a href="/">❤️ Favorites</a>
+            <a href="/">⚙️ Settings</a>
+            <a href="/">ℹ️ About</a>
+        </nav>
+
+        <div class="sidebar-note">
+            🎁 Smart Choice...<br>
+            Greater Savings!
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Product Price Comparison</h1>
+                <p>Find the best price across shopping platforms!</p>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Shop Smart, Save More 💜</h2>
+            <p>Compare prices. Make smarter shopping decisions.</p>
+        </section>
+
+        <section class="search-section">
+            <h2>Find Your Product</h2>
+
+            <form method="POST" class="search-box">
+                <input
+                    type="text"
+                    name="product"
+                    placeholder="Search laptop, headphones, mobile..."
+                    value="{{ search_query }}"
+                    required
+                >
+                <button type="submit">🔍 Search</button>
+            </form>
+        </section>
+
+        {% if search_query %}
+        <section class="search-result">
+            <h2>✨ Results for: {{ search_query }}</h2>
+
+            {% if results %}
+            <div class="results-grid">
+
+                {% for product in results %}
+                <div class="product-result-card">
+
+                    <h3>{{ product.name }}</h3>
+                    <p>Category: {{ product.category }}</p>
+
+                    <div class="price-options">
+                        {% if product.amazon_price is defined %}
+                        <div class="price-card">
+                            <h3>🛒 Amazon</h3>
+                            <h2>₹{{ product.amazon_price }}</h2>
+                        </div>
+                        {% endif %}
+
+                        {% if product.flipkart_price is defined %}
+                        <div class="price-card">
+                            <h3>🛍️ Flipkart</h3>
+                            <h2>₹{{ product.flipkart_price }}</h2>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if product.best_price is defined %}
+                    <div class="best-deal">
+                        <h2>🏆 Best Deal</h2>
+                        <h1>₹{{ product.best_price }}</h1>
+                        <p>Available on: {{ product.best_platform }}</p>
+                    </div>
+                    {% endif %}
+
+                </div>
+                {% endfor %}
+
+            </div>
+            {% else %}
+                <p>No products found. Try another search.</p>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        <footer>
+            <p>🔒 Smart Shopping | PriceWise © 2026</p>
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>
