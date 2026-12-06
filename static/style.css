@@ -1,0 +1,271 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f1ff;
+    color: #19143d;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg, #171044, #35118b);
+    color: white;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.sidebar p {
+    font-size: 13px;
+    color: #d5c9ff;
+    margin-bottom: 35px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #7139ef;
+}
+
+.sidebar-note {
+    margin-top: auto;
+    padding: 20px 10px;
+    text-align: center;
+    background: #4823a5;
+    border-radius: 15px;
+    line-height: 1.7;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    font-size: 30px;
+    color: #21135d;
+}
+
+.topbar p {
+    color: #77718e;
+    margin-top: 8px;
+}
+
+.welcome {
+    padding: 35px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(110deg, #5422d8, #a16af5);
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #eee5ff;
+}
+
+.search-section,
+.search-result {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #28145b0d;
+}
+
+.search-section h2,
+.search-result > h2 {
+    margin-bottom: 18px;
+    color: #29166d;
+}
+
+.search-box {
+    display: flex;
+    gap: 12px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #d9d0f4;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #7139ef;
+}
+
+.search-box button {
+    border: none;
+    padding: 15px 25px;
+    background: #6330df;
+    color: white;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #4215b6;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-result-card {
+    background: #fcfbff;
+    border: 1px solid #e7dfff;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.product-result-card > h3 {
+    font-size: 22px;
+    color: #35158c;
+    margin-bottom: 10px;
+}
+
+.product-result-card > p {
+    color: #77718e;
+    margin-bottom: 15px;
+}
+
+.price-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.price-card {
+    background: #f0eaff;
+    padding: 15px 10px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.price-card h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.price-card h2 {
+    font-size: 20px;
+    color: #5422d8;
+}
+
+.best-deal {
+    background: #e7f9ed;
+    border: 1px solid #a8e7ba;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.best-deal h2 {
+    color: #087d3c;
+    font-size: 20px;
+}
+
+.best-deal h1 {
+    color: #07823e;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.best-deal p {
+    color: #326b49;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #81799c;
+    margin-top: 20px;
+}
+
+@media (max-width: 750px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar-note {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+} 
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.brand span {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
