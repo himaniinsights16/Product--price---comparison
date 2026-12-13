@@ -1,36 +1,44 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PriceWise - Desktop App</title>
+    <title>PriceWise | Smart Price Comparison</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-
 <body>
-<div class="dashboard">
+
+<div class="app-layout">
 
     <aside class="sidebar">
-       <h1>🛍 PriceWise</h1>
-       <div class="logo">
-    <img src="{{ url_for('static', filename='images/pricewise-logo.png.jpeg') }}" alt="PriceWise Logo">
-    <span>PriceWise</span>
-</div>
-    <span>PriceWise</span>
-</div>
-        <p>Compare • Save • Shop Smart</p>
+        <div class="brand">
+            <div class="logo-wrap">
+                <img src="{{ url_for('static', filename='images/pricewise-logo.png.jpeg') }}"
+                     alt="PriceWise Logo" class="sidebar-logo">
+            </div>
+            <h2>Price<span>Wise</span></h2>
+            <p class="brand-tagline">SMART SHOPPING, BETTER SAVINGS</p>
+        </div>
 
-        <nav>
-            <a class="active" href="/">🏠 Home</a>
-            <a href="/">📊 Price Comparison</a>
-            <a href="/">❤️ Favorites</a>
-            <a href="/">⚙️ Settings</a>
-            <a href="/">ℹ️ About</a>
+        <p class="menu-label">WORKSPACE</p>
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-link active"><span>⌂</span> Home</a>
+            <a href="#comparison" class="nav-link"><span>▦</span> Price Comparison</a>
+            <a href="#favorites" class="nav-link"><span>♡</span> Favorites</a>
         </nav>
 
-        <div class="sidebar-note">
-            🎁 Smart Choice...<br>
-            Greater Savings!
+        <p class="menu-label preferences-label">PREFERENCES</p>
+        <nav class="sidebar-nav">
+            <a href="#settings" class="nav-link"><span>⚙</span> Settings</a>
+            <a href="#about" class="nav-link"><span>ⓘ</span> About</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-sparkle">✦</div>
+            <h3>Shop Smarter!</h3>
+            <p>Compare prices. Discover value. Save wisely.</p>
+            <div class="app-version">PRICEWISE DESKTOP · v1.0</div>
         </div>
     </aside>
 
@@ -38,83 +46,406 @@
 
         <header class="topbar">
             <div>
-                <h1>Product Price Comparison</h1>
-                <p>Find the best price across shopping platforms!</p>
+                <p class="eyebrow">YOUR SMART SHOPPING ASSISTANT</p>
+                <h2>Dashboard</h2>
             </div>
+            <div class="app-status"><span></span> Application Ready</div>
         </header>
 
-        <section class="welcome">
-            <h2>Shop Smart, Save More 💜</h2>
-            <p>Compare prices. Make smarter shopping decisions.</p>
+        <section class="welcome-banner">
+            <div class="welcome-copy">
+                <span class="welcome-label">WELCOME TO PRICEWISE</span>
+                <h1>Find the Best Deal.<br><span>Save More Every Day.</span></h1>
+                <p>Compare marketplace prices and make smarter shopping decisions.</p>
+                <a href="#comparison" class="banner-button">Explore Price Comparison <span>→</span></a>
+            </div>
+            <div class="welcome-art">
+                <div class="art-orbit">
+                    <div class="cart-emoji">🛍️</div>
+                    <span class="float-bubble bubble-one">₹</span>
+                    <span class="float-bubble bubble-two">%</span>
+                    <span class="float-bubble bubble-three">✦</span>
+                </div>
+            </div>
         </section>
 
-        <section class="search-section">
-            <h2>Find Your Product</h2>
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple-icon">▦</div>
+                <div><p>Products in Database</p><h3>500+</h3></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange-icon">↔</div>
+                <div><p>Marketplaces</p><h3>02</h3></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green-icon">₹</div>
+                <div><p>Price Comparison</p><h3>Enabled</h3></div>
+            </div>
+        </section>
 
-            <form method="POST" class="search-box">
-                <input
-                    type="text"
-                    name="product"
-                    placeholder="Search laptop, headphones, mobile..."
-                    value="{{ search_query }}"
-                    required
-                >
-                <button type="submit">🔍 Search</button>
+        <section class="search-panel" id="comparison">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DISCOVER PRODUCTS</p>
+                    <h2>Search & Compare</h2>
+                    <p class="section-description">Enter a product name to compare its available marketplace prices.</p>
+                </div>
+                <div class="search-art">⌕</div>
+            </div>
+
+            <form method="POST" class="search-form">
+                <span class="search-symbol">⌕</span>
+                <input type="text" name="product"
+                       placeholder="Search laptop, smartwatch, headphones..."
+                       value="{{ search_query }}" required>
+                <button type="submit">Compare Prices <span>→</span></button>
             </form>
+            <p class="search-tip">✦ Try: Laptop · Smartwatch · Headphones</p>
         </section>
 
         {% if search_query %}
-        <section class="search-result">
-            <h2>✨ Results for: {{ search_query }}</h2>
+        <section class="results-section">
 
-            {% if results %}
-            <div class="results-grid">
-
-                {% for product in results %}
-                <div class="product-result-card">
-
-                    <h3>{{ product.name }}</h3>
-                    <p>Category: {{ product.category }}</p>
-
-                    <div class="price-options">
-                        {% if product.amazon_price is defined %}
-                        <div class="price-card">
-                            <h3>🛒 Amazon</h3>
-                            <h2>₹{{ product.amazon_price }}</h2>
-                        </div>
-                        {% endif %}
-
-                        {% if product.flipkart_price is defined %}
-                        <div class="price-card">
-                            <h3>🛍️ Flipkart</h3>
-                            <h2>₹{{ product.flipkart_price }}</h2>
-                        </div>
-                        {% endif %}
-                    </div>
-
-                    {% if product.best_price is defined %}
-                    <div class="best-deal">
-                        <h2>🏆 Best Deal</h2>
-                        <h1>₹{{ product.best_price }}</h1>
-                        <p>Available on: {{ product.best_platform }}</p>
-                    </div>
-                    {% endif %}
-
+            <div class="results-title">
+                <div>
+                    <p class="eyebrow">YOUR SEARCH RESULTS</p>
+                    <h2>Comparison Overview</h2>
+                    <p class="section-description">Results for <strong>{{ search_query }}</strong></p>
                 </div>
+                <span class="result-count">{{ products|length }} products found</span>
+            </div>
+
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <div class="overview-icon purple-icon">▦</div>
+                    <p>Products Found</p>
+                    <h3>{{ products|length }}</h3>
+                    <small>Matching database products</small>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon orange-icon">A</div>
+                    <p>Amazon Records</p>
+                    <h3>{{ products|selectattr('amazon_price', 'ne', none)|list|length }}</h3>
+                    <small>Available database records</small>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon blue-icon">F</div>
+                    <p>Flipkart Records</p>
+                    <h3>{{ products|selectattr('flipkart_price', 'ne', none)|list|length }}</h3>
+                    <small>Available database records</small>
+                </div>
+
+                <div class="overview-card featured-overview">
+                    <div class="overview-icon light-icon">✦</div>
+                    <p>PriceWise Analysis</p>
+                    <h3>{% if comparison_ready %}Ready{% else %}Pending{% endif %}</h3>
+                    <small>Marketplace price analysis</small>
+                </div>
+            </div>
+
+            <div class="products-heading">
+                <div>
+                    <p class="eyebrow">MARKETPLACE RESULTS</p>
+                    <h2>Product Price Comparison</h2>
+                </div>
+            </div>
+
+            {% if products %}
+                <div class="products-grid">
+
+                {% for product in products %}
+                    <article class="product-card">
+
+                        <div class="product-topline">
+                            <span class="category-badge">{{ product.category }}</span>
+                        </div>
+
+                        <h3>{{ product.product_name }}</h3>
+
+                        <button class="favorite-btn"
+                                type="button"
+                                data-product="{{ product.product_name }}"
+                                data-category="{{ product.category }}">
+                            ♡ Add to Favorites
+                        </button>
+
+                        <p class="product-caption">Compare prices across marketplaces</p>
+
+                        <div class="market-prices">
+
+                            <div class="market-box">
+                                <span class="market-name amazon-name">AMAZON</span>
+
+                                {% if product.amazon_price is not none %}
+                                    <div class="market-price">₹{{ "{:,}".format(product.amazon_price) }}</div>
+                                    <a class="market-link amazon-link"
+                                       href="{{ product.amazon_url }}"
+                                       target="_blank" rel="noopener">
+                                        View on Amazon ↗
+                                    </a>
+                                {% else %}
+                                    <div class="unavailable">Price unavailable</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="market-box">
+                                <span class="market-name flipkart-name">FLIPKART</span>
+
+                                {% if product.flipkart_price is not none %}
+                                    <div class="market-price">₹{{ "{:,}".format(product.flipkart_price) }}</div>
+                                    <a class="market-link flipkart-link"
+                                       href="{{ product.flipkart_url }}"
+                                       target="_blank" rel="noopener">
+                                        View on Flipkart ↗
+                                    </a>
+                                {% else %}
+                                    <div class="unavailable">Price unavailable</div>
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+                        {% if product.amazon_price is not none and product.flipkart_price is not none %}
+
+                            {% if product.amazon_price < product.flipkart_price %}
+                                <div class="winner-label">
+                                    <span>✦</span>
+                                    <div>
+                                        <strong>Amazon has the lower listed price</strong>
+                                        <p>You save ₹{{ "{:,}".format(product.flipkart_price - product.amazon_price) }} compared with Flipkart.</p>
+                                    </div>
+                                </div>
+
+                            {% elif product.flipkart_price < product.amazon_price %}
+                                <div class="winner-label">
+                                    <span>✦</span>
+                                    <div>
+                                        <strong>Flipkart has the lower listed price</strong>
+                                        <p>You save ₹{{ "{:,}".format(product.amazon_price - product.flipkart_price) }} compared with Amazon.</p>
+                                    </div>
+                                </div>
+
+                            {% else %}
+                                <div class="winner-label">
+                                    <span>＝</span>
+                                    <div>
+                                        <strong>Both prices are equal</strong>
+                                        <p>Both marketplaces show the same listed price.</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+
+                        {% else %}
+                            <div class="winner-label unavailable-label">
+                                <span>ⓘ</span>
+                                <div>
+                                    <strong>Comparison incomplete</strong>
+                                    <p>Both marketplace prices are needed for a comparison.</p>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        <div class="product-meta">
+                            <span>Checked: {{ product.price_checked_on }}</span>
+                        </div>
+
+                    </article>
                 {% endfor %}
 
-            </div>
+                </div>
+
             {% else %}
-                <p>No products found. Try another search.</p>
+                <div class="empty-state">
+                    <div>⌕</div>
+                    <h3>No matching products found</h3>
+                    <p>This product is not currently available in the PriceWise database.</p>
+
+                    <div class="external-links">
+                        <a href="{{ amazon_search_url }}" target="_blank" rel="noopener">Search on Amazon ↗</a>
+                        <a href="{{ flipkart_search_url }}" target="_blank" rel="noopener">Search on Flipkart ↗</a>
+                    </div>
+                </div>
             {% endif %}
+
+        </section>
+
+        {% else %}
+        <section class="empty-prompt">
+            <span>✦</span>
+            <p>Your next smart shopping decision starts here. Search for a product above!</p>
         </section>
         {% endif %}
 
-        <footer>
-            <p>🔒 Smart Shopping | PriceWise © 2026</p>
+        <!-- FAVORITES SECTION -->
+        <section class="extra-section" id="favorites">
+            <p class="eyebrow">YOUR SAVED PRODUCTS</p>
+            <h2>♡ My Favorites</h2>
+            <p class="section-description">Your favorite products will appear here.</p>
+
+            <div id="favorite-list" class="favorite-list">
+                <p class="no-favorites">No favorites added yet. Save a product using the heart button.</p>
+            </div>
+        </section>
+
+        <!-- SETTINGS SECTION -->
+        <section class="extra-section" id="settings">
+            <p class="eyebrow">PERSONALIZE YOUR APP</p>
+            <h2>⚙️ Settings</h2>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Appearance</h3>
+                    <p>Switch between light and dark themes.</p>
+                </div>
+
+                <button type="button" id="themeToggle" class="setting-button">
+                    Enable Dark Mode
+                </button>
+            </div>
+
+            <p class="settings-note">Your appearance preference is saved in this browser.</p>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="extra-section" id="about">
+            <p class="eyebrow">GET TO KNOW US</p>
+            <h2>ⓘ About PriceWise</h2>
+
+            <p class="about-description">
+                PriceWise is a product price comparison application designed
+                to help users compare product prices across Amazon and Flipkart.
+                It helps users identify the lower listed price and make informed
+                shopping decisions.
+            </p>
+
+            <div class="about-details">
+                <div><span>Application</span><strong>PriceWise</strong></div>
+                <div><span>Version</span><strong>1.0</strong></div>
+                <div><span>Frontend</span><strong>HTML & CSS</strong></div>
+                <div><span>Backend</span><strong>Python Flask</strong></div>
+                <div><span>Database</span><strong>SQLite</strong></div>
+                <div><span>Marketplaces</span><strong>Amazon & Flipkart</strong></div>
+            </div>
+        </section>
+
+        <!-- DATA TRANSPARENCY NOTE -->
+        <div class="footer-data-note">
+            ⓘ Price comparisons are based on a sample dataset for demonstration and testing purposes.
+        </div>
+
+        <footer class="footer">
+            <span>© 2026 PriceWise</span>
+            <span>Compare · Save · Shop Smart 💜</span>
         </footer>
 
     </main>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // FAVORITES
+    const favoriteList = document.getElementById("favorite-list");
+    const favoriteButtons = document.querySelectorAll(".favorite-btn");
+
+    let favorites = JSON.parse(localStorage.getItem("pricewiseFavorites") || "[]");
+
+    function renderFavorites() {
+        favoriteList.innerHTML = "";
+
+        if (favorites.length === 0) {
+            favoriteList.innerHTML =
+                '<p class="no-favorites">No favorites added yet. Save a product using the heart button.</p>';
+            return;
+        }
+
+        favorites.forEach(function(product, index) {
+            const card = document.createElement("div");
+            card.className = "favorite-card";
+
+            const info = document.createElement("div");
+            const name = document.createElement("h3");
+            const category = document.createElement("p");
+
+            name.textContent = product.name;
+            category.textContent = product.category;
+
+            info.appendChild(name);
+            info.appendChild(category);
+
+            const remove = document.createElement("button");
+            remove.textContent = "Remove";
+            remove.className = "remove-favorite";
+
+            remove.addEventListener("click", function() {
+                favorites.splice(index, 1);
+                saveFavorites();
+            });
+
+            card.appendChild(info);
+            card.appendChild(remove);
+            favoriteList.appendChild(card);
+        });
+    }
+
+    function saveFavorites() {
+        localStorage.setItem("pricewiseFavorites", JSON.stringify(favorites));
+        renderFavorites();
+        updateFavoriteButtons();
+    }
+
+    function updateFavoriteButtons() {
+        favoriteButtons.forEach(function(button) {
+            const name = button.dataset.product;
+            const isSaved = favorites.some(item => item.name === name);
+
+            button.textContent = isSaved ? "♥ Added to Favorites" : "♡ Add to Favorites";
+            button.classList.toggle("saved", isSaved);
+        });
+    }
+
+    favoriteButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+            const name = button.dataset.product;
+            const category = button.dataset.category;
+
+            const existingIndex = favorites.findIndex(item => item.name === name);
+
+            if (existingIndex >= 0) {
+                favorites.splice(existingIndex, 1);
+            } else {
+                favorites.push({name: name, category: category});
+            }
+
+            saveFavorites();
+        });
+    });
+
+    renderFavorites();
+    updateFavoriteButtons();
+
+
+    // DARK MODE SETTINGS
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(isDark) {
+        document.body.classList.toggle("dark-theme", isDark);
+        themeToggle.textContent = isDark ? "Enable Light Mode" : "Enable Dark Mode";
+        localStorage.setItem("pricewiseDarkMode", isDark ? "true" : "false");
+    }
+
+    const savedTheme = localStorage.getItem("pricewiseDarkMode") === "true";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function() {
+        applyTheme(!document.body.classList.contains("dark-theme"));
+    });
+
+});
+</script>
+
 </body>
 </html>
